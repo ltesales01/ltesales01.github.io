@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LTE test page</title>
+<style>
+body{margin:0;font:18px/1.5 Arial,sans-serif;color:#222;background:#f3f4f6}
+main{max-width:460px;margin:0 auto;padding:28px;background:#fff;border-top:6px solid #d9161c;min-height:60vh}
+h1{font-size:24px;margin:0 0 12px}
+button{font:inherit;font-weight:bold;color:#fff;background:#d9161c;border:0;border-radius:8px;padding:12px 20px}
+</style>
+</head>
+<body>
+<main>
+<h1>LTE test page</h1>
+<p id="msg">Kinakausap ang Google...</p>
+<p id="time"></p>
+<button id="again" type="button">Subukan ulit</button>
+</main>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzreUamz48edY6DeXCj29NjYTfnO0tJNoH_3Yd4gCK6znHypCh5vOueSmJPk1-o8yneeA/exec';
+var msg = document.getElementById('msg'), time = document.getElementById('time');
+function test() {
+  msg.textContent = 'Kinakausap ang Google...';
+  time.textContent = '';
+  // credentials: 'omit' = do not use the Google accounts signed in on this phone
+  fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ word: 'test' }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.ok || d.word !== 'test') throw new Error('maling sagot');
+      msg.textContent = 'GUMAGANA! Nakausap ang Google.';
+      time.textContent = 'Oras sa Google: ' + d.time;
+    })
+    .catch(function (e) { msg.textContent = 'HINDI GUMANA: ' + e.message; });
+}
+document.getElementById('again').onclick = test;
+test();
+</script>
+</body>
+</html>
